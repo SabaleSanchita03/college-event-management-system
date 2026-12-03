@@ -1,0 +1,25 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}
+    Home | CampusEvents
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 text-center">
+
+    <h1 class="fw-bold">
+        Welcome to CampusEvents
+    </h1>
+
+    <p class="text-muted mt-3">
+        Discover, register and participate in exciting college events.
+    </p>
+
+    <a href="{% url 'register' %}" class="btn btn-primary mt-3">
+        Explore Events
+    </a>
+
+</div>
+
+{% endblock %}

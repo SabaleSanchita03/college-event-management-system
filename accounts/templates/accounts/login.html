@@ -1,90 +1,644 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Login</title>
+    <title>{% block title %}Sign In | CampusEvents — College Event Management{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Page Specific CSS -->
+    {% block extra_css %}{% endblock %}
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f3f4f6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+
+        /* Design Tokens & Global Styling */
+
+        :root {
+            --bg-canvas: #f4f6fb;
+            --surface-card: #ffffff;
+            --surface-subtle: #f8f9fd;
+            --ink-primary: #141829;
+            --ink-secondary: #5a627a;
+            --accent-primary: #4f46e5;
+            --accent-secondary: #0ea5e9;
+            --accent-warm: #fbbf24;
+            --border-subtle: #e4e8f2;
+            --shadow-soft: 0 12px 32px -8px rgba(20, 24, 41, 0.08);
+            --shadow-elevated: 0 24px 48px -12px rgba(79, 70, 229, 0.14);
+        }
+
+        * {
             margin: 0;
-        }
-
-        .container {
-            background: white;
-            padding: 30px;
-            width: 350px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        h2 {
-            text-align: center;
-        }
-
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0 15px;
+            padding: 0;
             box-sizing: border-box;
         }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(at 10% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.08) 0px, transparent 50%);
+            color: var(--ink-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        .error {
-            color: red;
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         }
+
+
+        /* Navbar */
+
+        .custom-navbar {
+            background: rgba(20, 24, 41, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 21px;
+            font-weight: 800;
+            color: #ffffff !important;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-logo-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+            flex-shrink: 0;
+        }
+
+        .navbar-brand span.brand-accent {
+            color: var(--accent-warm);
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            margin-left: 14px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            padding: 6px 10px !important;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-nav-register {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff !important;
+            border: none;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 9px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-nav-register:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+            color: #ffffff !important;
+        }
+
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+        }
+
+
+        /* Main Content */
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* Modern Login Layout (Default {% block content %} fallback) */
+
+        .login-shell {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .login-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            box-shadow: var(--shadow-elevated);
+            overflow: hidden;
+        }
+
+        .login-brand-panel {
+            background: linear-gradient(155deg, #312e81 0%, #4338ca 52%, #0284c7 100%);
+            color: #ffffff;
+            padding: 42px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            position: relative;
+        }
+
+        .login-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            width: fit-content;
+            margin-bottom: 24px;
+        }
+
+        .login-brand-panel h2 {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .login-brand-panel p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .login-feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .login-feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-warm);
+            flex-shrink: 0;
+        }
+
+        .login-form-panel {
+            padding: 42px 38px;
+            background: var(--surface-card);
+        }
+
+        .login-form-panel h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--ink-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .login-subtitle {
+            color: var(--ink-secondary);
+            font-size: 14px;
+            margin-bottom: 26px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink-primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 11px 14px;
+            font-size: 14px;
+            color: var(--ink-primary);
+            background-color: var(--surface-subtle);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            background-color: #ffffff;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 11px;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--accent-primary), #3b82f6);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-login-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(79, 70, 229, 0.36);
+            color: #ffffff;
+        }
+
+        .auth-divider {
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 24px;
+            padding-top: 18px;
+            text-align: center;
+            font-size: 13.5px;
+            color: var(--ink-secondary);
+        }
+
+        .auth-divider a {
+            color: var(--accent-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-divider a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* Alerts */
+
+        .alert {
+            border: none;
+            border-radius: 12px;
+            font-size: 13.5px;
+            box-shadow: var(--shadow-soft);
+        }
+
+
+        /* Footer */
+
+        .footer {
+            background-color: #141829;
+            color: rgba(255, 255, 255, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 22px 0;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+
+        .footer p {
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .footer small {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+
+        /* Responsive Styling */
+
+        @media (max-width: 991px) {
+
+            .nav-link {
+                margin-left: 0;
+                padding: 10px 8px !important;
+            }
+
+            .navbar-nav {
+                padding-top: 14px;
+                gap: 4px;
+            }
+
+            .btn-nav-register {
+                margin-top: 6px;
+                width: fit-content;
+            }
+
+        }
+
+        @media (max-width: 575px) {
+
+            .login-form-panel,
+            .login-brand-panel {
+                padding: 28px 22px;
+            }
+
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
-    <div class="container">
 
-        <h2>Student Login</h2>
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+
+        <div class="container">
+
+            <!-- Website Logo -->
+
+            <a class="navbar-brand" href="#">
+                <span class="brand-logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                        <path d="M9 15l2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span>Campus<span class="brand-accent">Events</span></span>
+            </a>
+
+
+            <!-- Mobile Menu Button -->
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent"
+                aria-controls="navbarContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <!-- Navigation Links -->
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#">
+                            Home
+                        </a>
+
+                    </li>
+
+
+                    {% if user.is_authenticated %}
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="{% url 'dashboard' %}">
+                                Dashboard
+                            </a>
+
+                        </li>
+
+
+                        <li class="nav-item">
+
+                            <span class="nav-link">
+                                Hello, {{ user.username }}
+                            </span>
+
+                        </li>
+
+
+                        <li class="nav-item ms-lg-2">
+
+                            <form method="POST" action="{% url 'logout' %}">
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn btn-light btn-sm fw-semibold rounded-2 px-3">
+                                    Logout
+                                </button>
+
+                            </form>
+
+                        </li>
+
+
+                    {% else %}
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="{% url 'login' %}">
+                                Login
+                            </a>
+
+                        </li>
+
+
+                        <li class="nav-item ms-lg-2">
+
+                            <a href="{% url 'register' %}" class="btn btn-nav-register btn-sm">
+                                Register
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
+
+        <!-- Django Messages -->
 
         {% if messages %}
-        {% for message in messages %}
-        <p class="error">{{ message }}</p>
-        {% endfor %}
+
+            <div class="container mt-3">
+
+                {% for message in messages %}
+
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+
+                        {{ message }}
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
         {% endif %}
 
-        <form method="POST">
 
-            {% csrf_token %}
+        <!-- Page Content -->
 
-            <label>Username</label>
-            <input type="text" name="username" required>
+        {% block content %}
 
-            <label>Password</label>
-            <input type="password" name="password" required>
+        <section class="login-shell">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-9 col-lg-10">
+                        <div class="login-card">
+                            <div class="row g-0">
+                                <div class="col-lg-5 d-none d-lg-block">
+                                    <div class="login-brand-panel">
+                                        <div>
+                                            <div class="login-badge">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                                </svg>
+                                                QR Digital Pass Ready
+                                            </div>
+                                            <h2>Welcome back to CampusEvents</h2>
+                                            <p>Sign in to manage student registrations, discover campus fests, and unlock instant QR event entry.</p>
+                                        </div>
+                                        <ul class="login-feature-list">
+                                            <li><span class="feature-dot"></span>Instant QR passes for seminars, fests &amp; workshops</li>
+                                            <li><span class="feature-dot"></span>Real-time event schedules &amp; seat updates</li>
+                                            <li><span class="feature-dot"></span>Fast organizer check-in &amp; attendance tracking</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="login-form-panel">
+                                        <h1>Sign in to your account</h1>
+                                        <p class="login-subtitle">Enter your credentials to access your campus portal.</p>
 
-            <button type="submit">Login</button>
+                                        <form method="POST" action="{% url 'login' %}">
+                                            {% csrf_token %}
+                                            {% if form.non_field_errors %}
+                                                <div class="alert alert-danger py-2 px-3 mb-3">
+                                                    {{ form.non_field_errors }}
+                                                </div>
+                                            {% endif %}
 
-        </form>
+                                            <div class="mb-3">
+                                                <label for="id_username" class="form-label">Username or Student ID</label>
+                                                <input type="text" name="username" id="id_username" class="form-control" placeholder="e.g. alex_kumar" required autocomplete="username">
+                                            </div>
 
-        <p>
-            Don't have an account?
-            <a href="{% url 'register' %}">Register here</a>
-        </p>
+                                            <div class="mb-4">
+                                                <label for="id_password" class="form-label">Password</label>
+                                                <input type="password" name="password" id="id_password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+                                            </div>
 
-    </div>
+                                            <button type="submit" class="btn btn-login-submit">
+                                                Sign In
+                                            </button>
+                                        </form>
+
+                                        <div class="auth-divider">
+                                            New to CampusEvents? <a href="{% url 'register' %}">Create an account</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {% endblock %}
+
+    </main>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container text-center">
+
+            <p>
+                © 2026 CampusEvents. All Rights Reserved.
+            </p>
+
+            <small>
+                College Event Management System with QR-Based Digital Entry
+            </small>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- Page Specific JavaScript -->
+
+    {% block extra_js %}{% endblock %}
+
 
 </body>
 

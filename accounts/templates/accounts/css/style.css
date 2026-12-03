@@ -1,0 +1,92 @@
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+:root {
+    --primary-color: #635bdb;
+    --secondary-color: #4361ee;
+    --dark-color: #25243a;
+    --light-color: #f7f8fc;
+    --text-color: #55556b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+}
+
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    color: var(--dark-color);
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 10px;
+    color: var(--text-color);
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    background-color: var(--dark-color);
+    color: white;
+    padding: 40px 0;
+}
+
+.footer p {
+    color: #c4c4d3;
+    font-size: 13px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar-nav {
+        padding-top: 15px;
+        align-items: flex-start !important;
+    }
+
+    .navbar-nav .nav-item {
+        margin: 5px 0;
+    }
+
+}

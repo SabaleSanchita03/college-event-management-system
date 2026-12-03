@@ -1,0 +1,1 @@
+console.log("CampusEvents frontend loaded successfully!");

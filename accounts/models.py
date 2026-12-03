@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 class Profile(models.Model):
     ROLE_CHOICES = [
         ('STUDENT', 'Student'),
-        ('ORGANIZER', 'Organizer'),
+        ('ORGANISER', 'Organiser'),
         ('VOLUNTEER', 'Volunteer'),
         ('ADMIN', 'Admin')
     ]
